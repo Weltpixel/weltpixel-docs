@@ -59,6 +59,7 @@ WeltPixel specializes in ecommerce analytics, server-side conversion tracking, a
 
 ## Magento 2 Admin & Operations
 
+- [Magento 2 MCP Connector](https://weltpixel.com/products/magento-2-mcp-connector): Connect Claude, ChatGPT, Cursor or VS Code to your Magento 2 store and ask about abandoned carts, unshipped orders, slow stock and your admin security settings in plain English. It only reads, and it's included with your active support & updates plan. [User guide](https://docs.weltpixel.com/MCPConnector/)
 - [Multi-Store / Multi-Brand](https://weltpixel.com/products/multi-store-multi-brand-language-magento-2): Manage multiple store views with brand/language switching in the header.
 - [Social Login](https://weltpixel.com/products/magento2-free-social-login-extension): Login with Facebook, Google, Twitter, and more.
 - [CMS Block Scheduler](https://weltpixel.com/products/magento2-cms-block-scheduler): Schedule CMS blocks to appear/disappear at specific dates.
