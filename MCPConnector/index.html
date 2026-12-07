@@ -266,7 +266,7 @@ php bin/magento setup:upgrade
 php bin/magento cache:flush</code></pre>
             <p>In production mode, also run setup:di:compile and setup:static-content:deploy. Your web server must pass the Authorization header to PHP, and a full page cache (Varnish, Fastly) must not cache /wpxmcp or /.well-known/oauth-*.</p>
             <p>All pages of the connector are in the admin under WeltPixel &gt; MCP Connector (AI Assistants).</p>
-            <p class="text-center"><em>The connector's pages in the WeltPixel menu.</em></p>
+            <figure><img src="images/weltpixel-menu.png" alt="Magento admin WeltPixel menu with the MCP Connector (AI Assistants) group: MCP Connector Settings, Connect your AI, Access Tokens and Audit Log" loading="lazy" width="1344" height="408"><figcaption><em>The connector's pages in the WeltPixel menu.</em></figcaption></figure>
           </div>
         </div>
       </div>
@@ -282,8 +282,8 @@ php bin/magento cache:flush</code></pre>
             <li>To let apps such as ChatGPT and claude.ai connect by signing in, set Allow AI Apps to Connect with Sign-in to Yes under Sign-in for AI Apps (OAuth). It needs an HTTPS store address. Access tokens work either way.</li>
             <li>Click Save Config.</li>
             </ol>
-            <p class="text-center"><em>General settings: Enable MCP Endpoint and the limits.</em></p>
-            <p class="text-center"><em>Sign-in for AI Apps: turn sign-in on and set the connection lifetime.</em></p>
+            <figure><img src="images/step1-general-settings.png" alt="MCP Connector General settings: Enable MCP Endpoint set to Yes, Allowed Browser Origins, Maximum Results per Page, Audit Log Retention, Requests per Minute per Token, Failed Logins per IP Address and Query Time Limit" loading="lazy" width="1344" height="836"><figcaption><em>General settings: Enable MCP Endpoint and the limits.</em></figcaption></figure>
+            <figure><img src="images/step1-sign-in-settings.png" alt="Sign-in for AI Apps (OAuth) settings: Allow AI Apps to Connect with Sign-in set to Yes and Connection Lifetime set to 90 days" loading="lazy" width="1344" height="293"><figcaption><em>Sign-in for AI Apps: turn sign-in on and set the connection lifetime.</em></figcaption></figure>
             <p>The other settings have safe defaults:</p>
             <div class="table-responsive">
             <table class="table table-bordered table-striped">
@@ -339,7 +339,7 @@ php bin/magento cache:flush</code></pre>
             <h2>Step 3a: Connect an AI app by signing in</h2>
             <p>Signing in is the easiest way and the only way for ChatGPT and claude.ai. You add the store's address in the app, approve the app in your Magento admin, and the app is connected. It needs Allow AI Apps to Connect with Sign-in set to Yes (Step 1).</p>
             <p>Open WeltPixel &gt; MCP Connector (AI Assistants) &gt; Connect your AI. The top of the page shows whether sign-in is on, with Check the connection, which tests HTTPS, the discovery addresses, caching and the Authorization header from your server.</p>
-            <p class="text-center"><em>Connect your AI: sign-in status, Check the connection, and the field for the code.</em></p>
+            <figure><img src="images/step3a-connect-your-ai.png" alt="Connect your AI page: Sign-in for AI apps is ON with Turn sign-in off and Check the connection buttons, and the Approve an app steps with the code field and Review button" loading="lazy" width="1344" height="537"><figcaption><em>Connect your AI: sign-in status, Check the connection, and the field for the code.</em></figcaption></figure>
             <p>The Connect an app card shows the address to enter in the app, <code>https://&lt;your-store&gt;/wpxmcp</code>, and what to do in each app:</p>
             <div class="table-responsive">
             <table class="table table-bordered table-striped">
@@ -357,7 +357,7 @@ php bin/magento cache:flush</code></pre>
             </tbody>
             </table>
             </div>
-            <p class="text-center"><em>The Connect an app card shows your own store's address and the Claude Code command.</em></p>
+            <figure><img src="images/step3a-connect-an-app.png" alt="Connect an app card: the address to enter in the app, instructions for ChatGPT, Claude, Claude Code, Cursor and VS Code, and a note on connecting ChatGPT or claude.ai" loading="lazy" width="1344" height="678"><figcaption><em>The Connect an app card shows your own store's address and the Claude Code command.</em></figcaption></figure>
             <p>Then approve the app:</p>
             <ol>
             <li>The app opens the store's sign-in page in your browser. It shows the app's name and a code such as Z827-X7XK, valid for 10 minutes.</li>
@@ -367,8 +367,8 @@ php bin/magento cache:flush</code></pre>
             <li>Choose the Store View the app may read (or all of them) and whether it may see personal data, enter your admin password and click Allow. Click Deny if you did not start the connection yourself.</li>
             <li>The browser returns to the app, which is now connected. Ask it a question about your store.</li>
             </ol>
-            <p class="text-center"><em>The sign-in page the app opens: the app's name and the code to type in the admin.</em></p>
-            <p class="text-center"><em>The review screen: check the app, choose the store view and personal data, enter your password and click Allow.</em></p>
+            <figure><img src="images/step3a-sign-in-page.png" alt="Connect an AI app sign-in page: Claude Code asks to read data from the store, with the code Z827-X7XK and the steps to approve it in the Magento admin" loading="lazy" width="1344" height="1115"><figcaption><em>The sign-in page the app opens: the app's name and the code to type in the admin.</em></figcaption></figure>
+            <figure><img src="images/step3a-review-screen.png" alt="Connect Claude Code? review screen: app, code, where the approval goes, the admin it acts as and what the role allows, with Store View, Show Personal Data, Your Password and the Allow, Deny and Cancel buttons" loading="lazy" width="1344" height="506"><figcaption><em>The review screen: check the app, choose the store view and personal data, enter your password and click Allow.</em></figcaption></figure>
             <p>A connection stays signed in on its own: it renews itself while in use and ends after the Connection Lifetime (90 days by default), when you disconnect it, or when the admin user is deactivated or changes their password.</p>
           </div>
         </div>
@@ -394,7 +394,7 @@ php bin/magento cache:flush</code></pre>
             </li>
             <li>Click Create Token. The token is shown once, together with the endpoint address and a ready-made Claude Code command. Copy it now: the store keeps only a fingerprint of it and cannot show it again.</li>
             </ol>
-            <p class="text-center"><em>Creating a token: name, admin user, store view, personal data, expiry and your password.</em></p>
+            <figure><img src="images/step3b-create-token.png" alt="New access token form: Name, Admin User, Store View, Show Personal Data, Expires and Your Password, with the Create Token button" loading="lazy" width="1344" height="479"><figcaption><em>Creating a token: name, admin user, store view, personal data, expiry and your password.</em></figcaption></figure>
             <p>Add the store to your app with the token:</p>
             <p><strong>Claude Code</strong></p>
             <pre><code>claude mcp add --transport http weltpixel https://&lt;your-store&gt;/wpxmcp --header "Authorization: Bearer &lt;token&gt;"</code></pre>
@@ -428,20 +428,20 @@ php bin/magento cache:flush</code></pre>
           <div class="jumbotron white">
             <h2>Manage access</h2>
             <p>All connections are on WeltPixel &gt; MCP Connector (AI Assistants) &gt; Access Tokens: the tokens in the grid at the top, and the apps connected by sign-in under Connected apps (sign-in).</p>
-            <p class="text-center"><em>The token list: status, scopes, store view, expiry, last use and the Action menu.</em></p>
+            <figure><img src="images/manage-token-list.png" alt="MCP Access Tokens grid listing five tokens with their admin user, status, scopes, store view, expiry, last use and Action menu, and the Create New Token button" loading="lazy" width="1344" height="386"><figcaption><em>The token list: status, scopes, store view, expiry, last use and the Action menu.</em></figcaption></figure>
             <p>Tokens, from each row's Action menu:</p>
             <ul>
             <li>Edit (active tokens): change the name, the store view and Show Personal Data. Turning on personal data or changing the store view asks for your password. The app keeps the same token and gets the new access from its next request. To change the admin user or the expiry, create a new token.</li>
             <li>Revoke: the token stops working immediately and stays in the list.</li>
             <li>Delete: removes the token; several at once with the Actions mass action above the grid. The audit log keeps its name and first characters.</li>
             </ul>
-            <p class="text-center"><em>Editing a token: the password is needed only to turn on personal data or change the store view.</em></p>
+            <figure><img src="images/manage-edit-token.png" alt="Edit Access Token form: token start, admin user, Name, Store View, Show Personal Data and Your Password, with Save and Back" loading="lazy" width="1344" height="504"><figcaption><em>Editing a token: the password is needed only to turn on personal data or change the store view.</em></figcaption></figure>
             <p>Connected apps, from each row:</p>
             <ul>
             <li>Edit: change the store view and personal data, with the same password rule as tokens.</li>
             <li>Disconnect: the app loses access at once and must be approved again to reconnect.</li>
             </ul>
-            <p class="text-center"><em>Apps connected by sign-in, with Edit and Disconnect.</em></p>
+            <figure><img src="images/manage-connected-apps.png" alt="Connected apps (sign-in) grid listing two apps with where the approval was sent, admin user, store view, personal data, dates, and Edit and Disconnect buttons" loading="lazy" width="1344" height="166"><figcaption><em>Apps connected by sign-in, with Edit and Disconnect.</em></figcaption></figure>
             <p>The list marks connections that end within 14 days. Admins without Manage the tokens of all admin users see and manage only their own tokens. Tokens revoked or expired more than 90 days ago are cleaned up automatically, and changing an admin user's password ends all of that user's tokens and connections.</p>
           </div>
         </div>
@@ -452,7 +452,7 @@ php bin/magento cache:flush</code></pre>
           <div class="jumbotron grey">
             <h2>Audit log</h2>
             <p>WeltPixel &gt; MCP Connector (AI Assistants) &gt; Audit Log lists every call an AI made: date, admin user, token or app, tool, result, the arguments it sent, any error, duration and IP address. It also records token changes, sign-ins and failed logins. Use the grid's Filters to find one token's calls or the errors. Entries older than the Audit Log Retention setting (90 days by default) are deleted daily.</p>
-            <p class="text-center"><em>The audit log: every call with its tool, result, arguments and errors.</em></p>
+            <figure><img src="images/audit-log.png" alt="MCP Audit Log grid listing calls with date, admin user, token, tool, result, arguments, error, duration and IP address" loading="lazy" width="1344" height="465"><figcaption><em>The audit log: every call with its tool, result, arguments and errors.</em></figcaption></figure>
           </div>
         </div>
       </div>
