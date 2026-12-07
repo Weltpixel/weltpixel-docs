@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The WeltPixel MCP Connector lets you ask AI assistants such as ChatGPT, Claude, Cursor and VS Code about your Magento store in plain language.">
+  <meta name="author" content="">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://docs.weltpixel.com/MCPConnector/">
+  <link rel="icon" href="images/favicon.png">
+  <title>WeltPixel MCP Connector for Magento 2: User Guide</title>
+  <!-- Google fonts ================================================== -->
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,800" rel="stylesheet">
+  <!-- Bootstrap core and css styles ================================================== -->
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <!-- Bootstrap core JavaScript ================================================== -->
+  <script src="js/jquery.min.js"></script>
+  <script src="js/bootstrap.min.js"></script>
+  <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+  <!--[if lt IE 9]>
+    <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
+    <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <![endif]-->
+</head>
+<body style="font-family: 'Open Sans', sans-serif;">
+  <div id="product">
+    <!-- Fixed navbar -->
+    <nav class="navbar navbar-default navbar-fixed-top">
+      <div class="container">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar"><span class="sr-only">Toggle navigation</span></button>
+          <a class="navbar-brand" href="https://weltpixel.com" target="_blank"><img src="https://docs.weltpixel.com/misc-files/WeltPixel_logo_black.svg" width="70" alt="weltpixel"></a>
+        </div>
+        <div id="navbar" class="navbar-collapse collapse">
+          <ul class="nav navbar-nav">
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">User Guide</a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a href="#what-you-can-ask">What you can ask</a>
+                </li>
+                <li>
+                  <a href="#before-you-start">Before you start</a>
+                </li>
+                <li>
+                  <a href="#step-1-turn-on-the-connector">Step 1: Turn on the connector</a>
+                </li>
+                <li>
+                  <a href="#step-2-decide-which-admin-user-the-ai-acts-as">Step 2: Decide which admin user the AI acts as</a>
+                </li>
+                <li>
+                  <a href="#step-3a-connect-an-ai-app-by-signing-in">Step 3a: Connect an AI app by signing in</a>
+                </li>
+                <li>
+                  <a href="#step-3b-connect-with-an-access-token">Step 3b: Connect with an access token</a>
+                </li>
+                <li>
+                  <a href="#manage-access">Manage access</a>
+                </li>
+                <li>
+                  <a href="#audit-log">Audit log</a>
+                </li>
+                <li>
+                  <a href="#privacy-and-security">Privacy and security</a>
+                </li>
+                <li>
+                  <a href="#troubleshooting">Troubleshooting</a>
+                </li>
+              </ul>
+            </li>
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Other Extensions</a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a href="https://weltpixel.com/resources/ModuleDoc/Magento2/QuickViewAjaxCart/User-Guide-WeltPixel-Quick-View-Ajax-Cart-Magento2.html" target="_blank">Quick View and Ajax Cart PRO</a>
+                </li>
+                <li>
+                  <a href="https://weltpixel.com/resources/ModuleDoc/Magento2/OWLCarouselSlider/User-Guide-WeltPixel-Banner-Slider-OWL-Carousel-Magento2.html" target="_blank">Banner Slider OWL Carousel PRO</a>
+                </li>
+                <li>
+                  <a href="https://weltpixel.com/resources/ModuleDoc/Magento2/RichSnippets/User-Guide-WeltPixel-Rich-Snippets-Schema.html" target="_blank">Rich Snippets & Cards PRO</a>
+                </li>
+                <li>
+                  <a href="https://weltpixel.com/resources/ModuleDoc/Magento2/GoogleXMLSitemap/User-Guide-WeltPixel-Google-XML-Sitemap-Magento2.html" target="_blank">Google XML Sitemap</a>
+                </li>
+                <li>
+                  <a href="https://weltpixel.com/resources/ModuleDoc/Magento2/SEOPageTitleOverwrite/User-Guide-WeltPixel-SEO-Page-Title-Overwrite-Magento2.html" target="_blank">SEO Page Title Overwrite</a>
+                </li>
+                <li>
+                  <a href="https://weltpixel.com/resources/ModuleDoc/Magento2/GoogleAnalytics/User-Guide-WeltPixel-Google-Analytics-Enhanced-Ecommerce-Tag-Manager.html" target="_blank">Google Tag Manager</a>
+                </li>
+                <li>
+                  <a href="https://weltpixel.com/resources/ModuleDoc/Magento2/GA4/User-Guide-WeltPixel-Google-Analytics-4.html" target="_blank">Google Analytics 4</a>
+                </li>
+                <li>
+                  <a href="https://weltpixel.com/resources/ModuleDoc/Magento2/GoogleAutomatedDiscounts/User-Guide-WeltPixel-Google-Automated-Discounts.html" target="_blank">Google Automated Discounts</a>
+                </li>
+                <li>
+                  <a href="https://weltpixel.com/resources/ModuleDoc/Magento2/GoogleConsentModeV2/User-Guide-WeltPixel-Google-Consent-Mode-V2.html" target="_blank">Google Consent Mode v2</a>
+                </li>
+                <li>
+                  <a href="https://weltpixel.com/resources/ModuleDoc/Magento2/SmartProductTabs/User-Guide-WeltPixel-Smart-Product-Tabs-Magento2.html" target="_blank">Smart Product Tabs</a>
+                </li>
+                <li>
+                  <a href="https://weltpixel.com/resources/ModuleDoc/Magento2/InstagramWidget/User-Guide-WeltPixel-Instagram-Widget-Advanced-Magento2.html" target="_blank">Instagram Feed Widget</a>
+                </li>
+                <li>
+                  <a href="https://weltpixel.com/resources/ModuleDoc/Magento2/MaxmindFraudPrevention/User-Guide-WeltPixel-Maxmind-Fraud-Prevention-Magento2.html" target="_blank">MaxMind Fraud Prevention MinFraud</a>
+                </li>
+                <li>
+                  <a href="https://weltpixel.com/resources/ModuleDoc/Magento2/FullPageScroll/User-Guide-WeltPixel-Full-Page-Scroll-Magento2.html" target="_blank">Full Page Scroll</a>
+                </li>
+                <li>
+                  <a href="https://weltpixel.com/resources/ModuleDoc/Magento2/QuickCart/User-Guide-WeltPixel-Quick-Cart-Magento2.html" target="_blank">Quick Cart</a>
+                </li>
+                <li>
+                  <a href="https://weltpixel.com/resources/ModuleDoc/Magento2/CMSProductReviewsWidget/User-Guide-WeltPixel-CMS-Product-Review-Widget-Magento2.html" target="_blank">Product Reviews</a>
+                </li>
+                <li>
+                  <a href="https://weltpixel.com/resources/ModuleDoc/Magento2/MegaMenu/User-Guide-WeltPixel-MegaMenu-Magento2.html" target="_blank">Mega Menu</a>
+                </li>
+                <li>
+                  <a href="https://weltpixel.com/resources/ModuleDoc/Magento2/ThankYouPage/User-Guide-WeltPixel-Custom-Thank-You-Page-Magento2.html" target="_blank">Custom Thank You Page</a>
+                </li>
+                <li>
+                  <a href="https://weltpixel.com/resources/ModuleDoc/Magento2/Multistore/User-Guide-Multi-Store-Multi-Brand-for-Magento-2.html" target="_blank">Enhanced Multi-Store Multi-Brand</a>
+                </li>
+                <li>
+                  <a href="https://weltpixel.com/resources/ModuleDoc/Magento2/LazyLoading/User-Guide-WeltPixel-LazyLoading-Magento2.html" target="_blank">Enhanced Lazy Loading</a>
+                </li>
+                <li>
+                  <a href="https://weltpixel.com/resources/ModuleDoc/Magento2/AjaxCatalog/User-Guide-Ajax-Catalog-Infinite-Scroll-Magento-2.html" target="_blank">Ajax Catalog and Infinite Scroll</a>
+                </li>
+                <li>
+                  <a href="https://weltpixel.com/resources/ModuleDoc/Magento2/AjaxSearch/User-Guide-Ajax-Search-Autocomplete-Magento-2.html" target="_blank">Ajax Search and Autocomplete</a>
+                </li>
+                <li>
+                  <a href="https://weltpixel.com/resources/ModuleDoc/Magento2/AdvanceCategorySorting/User-Guide-WeltPixel-Advance-Category-Sorting-Magento2.html" target="_blank">Advanced Category Sort</a>
+                </li>
+                <li>
+                  <a href="https://weltpixel.com/resources/ModuleDoc/Magento2/ProductLabels/User-Guide-WeltPixel-Product-Labels-Magento2.html" target="_blank">Product Labels - New, Sale, Discount Stickers</a>
+                </li>
+                <li>
+                  <a href="https://weltpixel.com/resources/ModuleDoc/Magento2/SpeedOptimization/User-Guide-WeltPixel-Speed-Optimization-Magento2.html" target="_blank">Speed Optimization</a>
+                </li>
+                <li>
+                  <a href="https://weltpixel.com/resources/ModuleDoc/Magento2/UserProfile/User-Guide-WeltPixel-User-Profile-Magento2.html" target="_blank">User Profile</a>
+                </li>
+                <li>
+                  <a href="https://weltpixel.com/resources/ModuleDoc/Magento2/Newsletter/User-Guide-WeltPixel-Newsletter-Popup-Magento2.html" target="_blank">Newsletter Popup PRO</a>
+                </li>
+                <li>
+                  <a href="https://weltpixel.com/resources/ModuleDoc/Magento2/LayeredNavigation/User-Guide-WeltPixel-Layered-Navigation-Magento2.html" target="_blank">Layered Navigation PRO</a>
+                </li>
+                <li>
+                  <a href="https://weltpixel.com/resources/ModuleDoc/Magento2/EnhancedEmail/User-Guide-WeltPixel-EnhancedEmail-Magento2.html" target="_blank">Enhanced Email</a>
+                </li>
+                <li>
+                  <a href="https://weltpixel.com/resources/ModuleDoc/Magento2/CMSBlockScheduler/User-Guide-WeltPixel-Cms-Block-Scheduler-Targeting-Magento2.html" target="_blank">CMS Block Scheduler</a>
+                </li>
+                <li>
+                  <a href="https://weltpixel.com/resources/ModuleDoc/Magento2/RecentlyViewed/User-Guide-WeltPixel-Recently-Viewed-Magento2.html" target="_blank">Recently Viewed Products Bar</a>
+                </li>
+                <li>
+                  <a href="https://weltpixel.com/resources/ModuleDoc/Magento2/SocialLogin/User-Guide-WeltPixel-Social-Login-Magento2.html" target="_blank">Social Login PRO</a>
+                </li>
+                <li>
+                  <a href="https://weltpixel.com/resources/ModuleDoc/Magento2/AdvancedWishlist/User-Guide-WeltPixel-AdvancedWishlist.html" target="_blank">Advanced Wishlist PRO</a>
+                </li>
+                <li>
+                  <a href="https://weltpixel.com/resources/ModuleDoc/Magento2/MetaPixelAddon/User-Guide-WeltPixel-Meta-Pixel-Addon.html" target="_blank">Meta Pixel Conversions API Addon for Google Analytics 4 PRO</a>
+                </li>
+                <li>
+                  <a href="https://weltpixel.com/resources/ModuleDoc/Magento2/RedditPixelAddon/User-Guide-WeltPixel-Reddit-Pixel-Addon.html" target="_blank">Reddit Pixel Conversions API Addon for Google Analytics 4 PRO</a>
+                </li>
+                <li>
+                  <a href="https://weltpixel.com/resources/ModuleDoc/Magento2/TikTokPixelAddon/User-Guide-WeltPixel-TikTok-Pixel-Addon.html" target="_blank">TikTok Pixel Conversions API Addon for Google Analytics 4 PRO</a>
+                </li>
+                <li>
+                  <a href="https://weltpixel.com/resources/ModuleDoc/Magento2/BingUETAddon/User-Guide-WeltPixel-Bing-UET-Addon.html" target="_blank">Microsoft Ads (Bing UET) API Addon for Google Analytics 4 PRO</a>
+                </li>
+                <li>
+                  <a href="https://wesupplylabs.com" target="_blank">WeSupply Integration - Magento Order Tracking</a>
+                </li>
+              </ul>
+            </li>
+          </ul>
+          <ul class="nav navbar-nav navbar-right">
+            <li>
+              <a href="https://support.weltpixel.com/hc/en-us" target="_blank">Support Knowledge Base</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <!-- Description starts here -->
+    <div id="product-description">
+      <!-- Intro -->
+      <div class="section clearfix grey" id="about">
+        <div class="container">
+          <div class="jumbotron grey">
+            <h1>WeltPixel MCP Connector: User Guide</h1>
+            <p>Before you start: you need an active WeltPixel support &amp; updates plan.</p>
+            <p>The WeltPixel MCP Connector lets you ask AI assistants such as ChatGPT, Claude, Cursor and VS Code about your Magento store in plain language: sales, orders, products, stock, customers and settings. Your store serves the connection itself at <code>https://&lt;your-store&gt;/wpxmcp</code>, every tool only reads data, and the AI sees only what the admin user behind the connection may see.</p>
+          </div>
+        </div>
+      </div>
+      <!-- What you can ask -->
+      <div class="section clearfix white" id="what-you-can-ask">
+        <div class="container">
+          <div class="jumbotron white">
+            <h2>What you can ask</h2>
+            <p>Ask in your own words; the assistant picks the right tool. Amounts are in your base currency, dates in your store's timezone, and canceled orders are left out of sales figures.</p>
+            <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+            <thead>
+            <tr>
+            <th>Area</th>
+            <th>Example questions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr><td>Sales</td><td>What were total sales and the number of orders in November? On which weekday and at which hour do most orders come in? Which US states ordered most this year? How did the Chaz Kangeroo Hoodie sell each month?</td></tr>
+            <tr><td>Orders</td><td>Show the latest 5 orders. Who bought the Joust Duffle Bag? Show the orders over $200 to Germany this year. Which paid orders are waiting to be shipped?</td></tr>
+            <tr><td>Products and stock</td><td>What does the Chaz Kangeroo Hoodie cost, and is it reduced? Which products are on sale right now? Which products are almost sold out once open orders are counted? Which products have not sold in the last 90 days?</td></tr>
+            <tr><td>Catalog quality and SEO</td><td>Which products are missing images, descriptions or prices? How many products have no meta description? Which images have no useful alt text?</td></tr>
+            <tr><td>Customers</td><td>Who are my top 10 customers this year? How many first-time and returning customers ordered in November? Which customers registered this month?</td></tr>
+            <tr><td>Marketing</td><td>Which coupons and cart price rules are active? What do shoppers search for most? Which products are left in abandoned carts most often?</td></tr>
+            <tr><td>Content and settings</td><td>What is on the About us page? Which payment and shipping methods are enabled? Is cron running? Which settings differ between store views?</td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p>The connector only reads. It cannot change orders, products, prices or settings, and it does not see visitors, traffic or ad attribution, which Magento does not store (use Google Analytics for those).</p>
+          </div>
+        </div>
+      </div>
+      <!-- Before you start -->
+      <div class="section clearfix grey" id="before-you-start">
+        <div class="container">
+          <div class="jumbotron grey">
+            <h2>Before you start</h2>
+            <p>You need Magento 2.4.0 or later, PHP 7.4 or later, MySQL 8.0 or MariaDB 10.2 or later, and the WeltPixel Backend module.</p>
+            <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+            <thead>
+            <tr>
+            <th>Connection type</th>
+            <th>What the store needs</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr><td>Access token (Claude Code, Cursor, VS Code)</td><td>The store reachable from the computer running the app. HTTPS strongly recommended.</td></tr>
+            <tr><td>Sign-in from apps on your computer (Claude Code, Cursor, VS Code, Claude Desktop)</td><td>HTTPS with a valid certificate.</td></tr>
+            <tr><td>Sign-in from cloud apps (ChatGPT, claude.ai)</td><td>HTTPS with a valid certificate, and the store reachable from the internet. Firewalls and bot protection must let these services through (Anthropic: 160.79.104.0/21, and OpenAI).</td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Install the module like other WeltPixel extensions (Composer or the zip in app/code/WeltPixel/Mcp), then run:</p>
+            <pre><code>composer require weltpixel/m2-weltpixel-mcp</code></pre>
+            <pre><code>php bin/magento module:enable WeltPixel_Mcp --clear-static-content
+php bin/magento setup:upgrade
+php bin/magento cache:flush</code></pre>
+            <p>In production mode, also run setup:di:compile and setup:static-content:deploy. Your web server must pass the Authorization header to PHP, and a full page cache (Varnish, Fastly) must not cache /wpxmcp or /.well-known/oauth-*.</p>
+            <p>All pages of the connector are in the admin under WeltPixel &gt; MCP Connector (AI Assistants).</p>
+            <p class="text-center"><em>The connector's pages in the WeltPixel menu.</em></p>
+          </div>
+        </div>
+      </div>
+      <!-- Step 1: Turn on the connector -->
+      <div class="section clearfix white" id="step-1-turn-on-the-connector">
+        <div class="container">
+          <div class="jumbotron white">
+            <h2>Step 1: Turn on the connector</h2>
+            <p>The connector is off after installation; while it is off, /wpxmcp answers "not found".</p>
+            <ol>
+            <li>Open WeltPixel &gt; MCP Connector (AI Assistants) &gt; MCP Connector Settings (or Stores &gt; Configuration &gt; WeltPixel &gt; MCP Connector (AI Assistants)).</li>
+            <li>Under General, set Enable MCP Endpoint to Yes.</li>
+            <li>To let apps such as ChatGPT and claude.ai connect by signing in, set Allow AI Apps to Connect with Sign-in to Yes under Sign-in for AI Apps (OAuth). It needs an HTTPS store address. Access tokens work either way.</li>
+            <li>Click Save Config.</li>
+            </ol>
+            <p class="text-center"><em>General settings: Enable MCP Endpoint and the limits.</em></p>
+            <p class="text-center"><em>Sign-in for AI Apps: turn sign-in on and set the connection lifetime.</em></p>
+            <p>The other settings have safe defaults:</p>
+            <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+            <thead>
+            <tr>
+            <th>Setting</th>
+            <th>Default</th>
+            <th>What it does</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr><td>Allowed Browser Origins</td><td>empty</td><td>Extra websites allowed to call the connector from a browser. AI apps calling from their servers are not affected.</td></tr>
+            <tr><td>Maximum Results per Page</td><td>50</td><td>Most results one answer returns per page (up to 200).</td></tr>
+            <tr><td>Audit Log Retention (days)</td><td>90</td><td>Older audit entries are deleted daily by cron.</td></tr>
+            <tr><td>Requests per Minute per Token</td><td>120</td><td>Further calls wait until the minute is over. 0 turns the limit off.</td></tr>
+            <tr><td>Failed Logins per IP Address (10 minutes)</td><td>20</td><td>After this many calls with a wrong token, that address is paused for 10 minutes.</td></tr>
+            <tr><td>Query Time Limit (seconds)</td><td>20</td><td>A report that runs longer is stopped, and the AI is asked for a shorter period.</td></tr>
+            <tr><td>Connection Lifetime (days)</td><td>90</td><td>An app connected by sign-in must be approved again after this many days (30 to 365).</td></tr>
+            </tbody>
+            </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Step 2: Decide which admin user the AI acts as -->
+      <div class="section clearfix grey" id="step-2-decide-which-admin-user-the-ai-acts-as">
+        <div class="container">
+          <div class="jumbotron grey">
+            <h2>Step 2: Decide which admin user the AI acts as</h2>
+            <p>Every connection acts as one admin user and can never read more than that user's role allows, checked on every call. A connection of a full administrator can read everything, including product cost prices and all store settings (passwords and API keys are only ever shown as set or not set).</p>
+            <p>For an agency, a freelancer or a shared AI app, create a separate admin user with a limited role and connect the AI as that user:</p>
+            <ol>
+            <li>Open System &gt; Permissions &gt; User Roles and add a role (or edit one).</li>
+            <li>Under Role Resources, open WeltPixel &gt; MCP Connector (AI assistants) and tick the tools the AI may use. A tool that is not ticked is not offered to the AI at all.</li>
+            <li>Decide on the extra permissions:
+            <ul>
+            <li>Catalog: cost prices: product costs and stock values at cost.</li>
+            <li>Stores: search settings and Stores: setting values: the settings tools (the user also needs each settings section's own permission).</li>
+            <li>Create tokens that show personal data: lets this user create connections that see customer names, emails, phones and addresses.</li>
+            <li>Approve AI app connections, Access Tokens: own tokens, Manage the tokens of all admin users and Audit Log: the admin pages of the connector.</li>
+            </ul>
+            </li>
+            <li>Save the role, then create the admin user under System &gt; Permissions &gt; All Users with that role.</li>
+            </ol>
+            <p>Roles with custom access need newly added tools ticked after a module update; roles with access to all resources get them automatically.</p>
+          </div>
+        </div>
+      </div>
+      <!-- Step 3a: Connect an AI app by signing in -->
+      <div class="section clearfix white" id="step-3a-connect-an-ai-app-by-signing-in">
+        <div class="container">
+          <div class="jumbotron white">
+            <h2>Step 3a: Connect an AI app by signing in</h2>
+            <p>Signing in is the easiest way and the only way for ChatGPT and claude.ai. You add the store's address in the app, approve the app in your Magento admin, and the app is connected. It needs Allow AI Apps to Connect with Sign-in set to Yes (Step 1).</p>
+            <p>Open WeltPixel &gt; MCP Connector (AI Assistants) &gt; Connect your AI. The top of the page shows whether sign-in is on, with Check the connection, which tests HTTPS, the discovery addresses, caching and the Authorization header from your server.</p>
+            <p class="text-center"><em>Connect your AI: sign-in status, Check the connection, and the field for the code.</em></p>
+            <p>The Connect an app card shows the address to enter in the app, <code>https://&lt;your-store&gt;/wpxmcp</code>, and what to do in each app:</p>
+            <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+            <thead>
+            <tr>
+            <th>App</th>
+            <th>Where to add the store</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr><td>ChatGPT</td><td>Turn on developer mode in ChatGPT's settings, then add a custom app (connector) with the store's address and OAuth sign-in.</td></tr>
+            <tr><td>Claude (claude.ai, Desktop, mobile)</td><td>Add a custom connector with the store's address in Claude's connector settings.</td></tr>
+            <tr><td>Claude Code</td><td>Run claude mcp add --transport http weltpixel <code>https://&lt;your-store&gt;/wpxmcp</code>, then type /mcp and choose Authenticate.</td></tr>
+            <tr><td>Cursor, VS Code</td><td>Add an HTTP MCP server with the store's address; the app opens the sign-in page.</td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p class="text-center"><em>The Connect an app card shows your own store's address and the Claude Code command.</em></p>
+            <p>Then approve the app:</p>
+            <ol>
+            <li>The app opens the store's sign-in page in your browser. It shows the app's name and a code such as Z827-X7XK, valid for 10 minutes.</li>
+            <li>In the same browser, log in to your Magento admin and open Connect your AI. An approval made in another browser or on another device is refused, so nobody can trick you into connecting their own AI account.</li>
+            <li>Type the code under Approve an app and click Review.</li>
+            <li>Check the review screen: the app name (given by the app itself, so marked not verified), where the approval goes, which admin the app acts as, and what that role allows.</li>
+            <li>Choose the Store View the app may read (or all of them) and whether it may see personal data, enter your admin password and click Allow. Click Deny if you did not start the connection yourself.</li>
+            <li>The browser returns to the app, which is now connected. Ask it a question about your store.</li>
+            </ol>
+            <p class="text-center"><em>The sign-in page the app opens: the app's name and the code to type in the admin.</em></p>
+            <p class="text-center"><em>The review screen: check the app, choose the store view and personal data, enter your password and click Allow.</em></p>
+            <p>A connection stays signed in on its own: it renews itself while in use and ends after the Connection Lifetime (90 days by default), when you disconnect it, or when the admin user is deactivated or changes their password.</p>
+          </div>
+        </div>
+      </div>
+      <!-- Step 3b: Connect with an access token -->
+      <div class="section clearfix grey" id="step-3b-connect-with-an-access-token">
+        <div class="container">
+          <div class="jumbotron grey">
+            <h2>Step 3b: Connect with an access token</h2>
+            <p>Apps that run on your computer (Claude Code, Cursor, VS Code and other MCP clients) can also connect with a personal access token instead of signing in. The token is sent with each request as <code>Authorization: Bearer &lt;token&gt;</code>.</p>
+            <p>Create the token:</p>
+            <ol>
+            <li>Open WeltPixel &gt; MCP Connector (AI Assistants) &gt; Access Tokens and click Create New Token.</li>
+            <li>Fill in the form:
+            <ul>
+            <li>Name: where the token is used, for example "Claude Code - office laptop".</li>
+            <li>Admin User: the user the AI acts as (only users whose role allows no more than yours are listed).</li>
+            <li>Store View: limit the token to one store view, or all.</li>
+            <li>Show Personal Data: No masks customer names, emails, phone numbers and addresses.</li>
+            <li>Expires: every token expires, after up to 365 days (90 by default).</li>
+            <li>Your Password: your own admin password, to confirm.</li>
+            </ul>
+            </li>
+            <li>Click Create Token. The token is shown once, together with the endpoint address and a ready-made Claude Code command. Copy it now: the store keeps only a fingerprint of it and cannot show it again.</li>
+            </ol>
+            <p class="text-center"><em>Creating a token: name, admin user, store view, personal data, expiry and your password.</em></p>
+            <p>Add the store to your app with the token:</p>
+            <p><strong>Claude Code</strong></p>
+            <pre><code>claude mcp add --transport http weltpixel https://&lt;your-store&gt;/wpxmcp --header "Authorization: Bearer &lt;token&gt;"</code></pre>
+            <p><strong>Cursor (~/.cursor/mcp.json, or .cursor/mcp.json in a project)</strong></p>
+            <pre><code>{
+  "mcpServers": {
+    "weltpixel": {
+      "url": "https://&lt;your-store&gt;/wpxmcp",
+      "headers": { "Authorization": "Bearer &lt;token&gt;" }
+    }
+  }
+}</code></pre>
+            <p><strong>VS Code (.vscode/mcp.json)</strong></p>
+            <pre><code>{
+  "servers": {
+    "weltpixel": {
+      "type": "http",
+      "url": "https://&lt;your-store&gt;/wpxmcp",
+      "headers": { "Authorization": "Bearer &lt;token&gt;" }
+    }
+  }
+}</code></pre>
+            <p>Other MCP clients that support remote servers over HTTP with a custom header are set up the same way. Treat a token like a password: keep it out of shared files and repositories.</p>
+            <p>Developers can also manage tokens on the command line: <code>php bin/magento weltpixel:mcp:token:create --admin=&lt;username&gt; --name="Claude Code - office laptop" --expires=90</code> (add <code>--scopes=read,pii</code> for personal data or <code>--store=&lt;code&gt;</code> for one store view), <code>weltpixel:mcp:token:list</code> and <code>weltpixel:mcp:token:revoke &lt;id&gt;</code>.</p>
+          </div>
+        </div>
+      </div>
+      <!-- Manage access -->
+      <div class="section clearfix white" id="manage-access">
+        <div class="container">
+          <div class="jumbotron white">
+            <h2>Manage access</h2>
+            <p>All connections are on WeltPixel &gt; MCP Connector (AI Assistants) &gt; Access Tokens: the tokens in the grid at the top, and the apps connected by sign-in under Connected apps (sign-in).</p>
+            <p class="text-center"><em>The token list: status, scopes, store view, expiry, last use and the Action menu.</em></p>
+            <p>Tokens, from each row's Action menu:</p>
+            <ul>
+            <li>Edit (active tokens): change the name, the store view and Show Personal Data. Turning on personal data or changing the store view asks for your password. The app keeps the same token and gets the new access from its next request. To change the admin user or the expiry, create a new token.</li>
+            <li>Revoke: the token stops working immediately and stays in the list.</li>
+            <li>Delete: removes the token; several at once with the Actions mass action above the grid. The audit log keeps its name and first characters.</li>
+            </ul>
+            <p class="text-center"><em>Editing a token: the password is needed only to turn on personal data or change the store view.</em></p>
+            <p>Connected apps, from each row:</p>
+            <ul>
+            <li>Edit: change the store view and personal data, with the same password rule as tokens.</li>
+            <li>Disconnect: the app loses access at once and must be approved again to reconnect.</li>
+            </ul>
+            <p class="text-center"><em>Apps connected by sign-in, with Edit and Disconnect.</em></p>
+            <p>The list marks connections that end within 14 days. Admins without Manage the tokens of all admin users see and manage only their own tokens. Tokens revoked or expired more than 90 days ago are cleaned up automatically, and changing an admin user's password ends all of that user's tokens and connections.</p>
+          </div>
+        </div>
+      </div>
+      <!-- Audit log -->
+      <div class="section clearfix grey" id="audit-log">
+        <div class="container">
+          <div class="jumbotron grey">
+            <h2>Audit log</h2>
+            <p>WeltPixel &gt; MCP Connector (AI Assistants) &gt; Audit Log lists every call an AI made: date, admin user, token or app, tool, result, the arguments it sent, any error, duration and IP address. It also records token changes, sign-ins and failed logins. Use the grid's Filters to find one token's calls or the errors. Entries older than the Audit Log Retention setting (90 days by default) are deleted daily.</p>
+            <p class="text-center"><em>The audit log: every call with its tool, result, arguments and errors.</em></p>
+          </div>
+        </div>
+      </div>
+      <!-- Privacy and security -->
+      <div class="section clearfix white" id="privacy-and-security">
+        <div class="container">
+          <div class="jumbotron white">
+            <h2>Privacy and security</h2>
+            <ul>
+            <li>Read only. No tool changes orders, products, prices, customers or settings.</li>
+            <li>Never more than the admin role. Each tool has its own permission, and a connection can never be widened beyond the role of the admin who created it.</li>
+            <li>Personal data masked by default. Without Show Personal Data, customer names, emails, phone numbers, street, city, postcode, tracking numbers, order comments and unpublished reviews are masked; region and country stay visible for reports. Such a connection can only look up a customer by a complete email address, never list or search people by name.</li>
+            <li>Secrets never shown. Passwords, API keys and tokens in the store settings appear only as set or not set; product cost prices follow the admin role.</li>
+            <li>One store view if you want. A connection limited to a store view sees only that store's data.</li>
+            <li>Protected endpoint. Only a fingerprint of each token is stored. Rate limits, a pause after failed logins, and a query time limit protect the store, and every call is in the audit log.</li>
+            <li>Safe sign-in. Approval happens inside your admin, with a code, your password and the same browser; the public sign-in page never shows your admin address.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- Troubleshooting -->
+      <div class="section clearfix grey" id="troubleshooting">
+        <div class="container">
+          <div class="jumbotron grey">
+            <h2>Troubleshooting</h2>
+            <p>Start with Check the connection on Connect your AI; it tests most of the causes below from your server.</p>
+            <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+            <thead>
+            <tr>
+            <th>What you see</th>
+            <th>Likely cause and fix</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr><td>/wpxmcp answers "not found" (404)</td><td>Enable MCP Endpoint is off. Turn it on (Step 1).</td></tr>
+            <tr><td>Every call says the token is missing or invalid (401)</td><td>The web server does not pass the Authorization header to PHP, or the token was revoked, expired or mistyped. Fix the server setting, or create a new token.</td></tr>
+            <tr><td>"Too many requests" (429)</td><td>Requests per Minute per Token reached, or too many failed logins from that address. Wait a minute, or raise the limit.</td></tr>
+            <tr><td>ChatGPT or claude.ai cannot reach the store</td><td>The store is not on public HTTPS, or a firewall, bot protection or cache blocks their servers. Allow them through (Anthropic: 160.79.104.0/21, and OpenAI) and do not cache /wpxmcp or /.well-known/oauth-*.</td></tr>
+            <tr><td>The review screen says the code is unknown</td><td>The code expired (10 minutes), or you typed it in a different browser from the sign-in page. Start the connection again in the app and approve in the same browser.</td></tr>
+            <tr><td>The AI says a tool is not available</td><td>The admin user's role does not allow that tool. Tick it under the role's WeltPixel &gt; MCP Connector (AI assistants) resources.</td></tr>
+            <tr><td>Customer names show as initials</td><td>The connection does not show personal data. Edit the token or connected app and turn on Show Personal Data (needs the permission to create such connections).</td></tr>
+            <tr><td>A report stops with a time limit message</td><td>The period is too long for Query Time Limit. Ask for a shorter period or one store, or raise the limit.</td></tr>
+            <tr><td>A store using single sign-on cannot approve apps or create tokens</td><td>Both need the admin's Magento password. Use an admin user with a Magento password.</td></tr>
+            </tbody>
+            </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TJD5MWYHTN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-TJD5MWYHTN');
+  </script>
+</body>
+</html>
