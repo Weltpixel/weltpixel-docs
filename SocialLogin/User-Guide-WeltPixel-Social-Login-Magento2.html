@@ -607,7 +607,16 @@
         <div id="change-log" class="section clearfix white">
           <div class="col-sm-6 text">
             <h2>Change Log.</h2>
-            <p><strong>What's new in v.1.17.6 - October 29, 2026</strong></p>
+            <p><strong>What's new in v.1.17.8 - December 21, 2026</strong></p>
+            <ul>
+              <li>The Google login button now uses Google's current official G logo, drawn without an embedded HTML gradient so it displays properly in every browser.</li>
+              <li>Updated the icon font, including current X and TikTok logos. Class names and character codes stay the same.</li>
+              <li>Removed five unused icon image files (<em>amazon.svg</em>, <em>instagram.svg</em>, <em>linkedin.svg</em>, <em>paypal.svg</em> and <em>twitter.svg</em>). If your theme references any of them, copy them to your theme before updating.</li>
+              <li>Update this module together with Design Elements, Ajax Infinite Scroll, Newsletter, Search Autocomplete, Full Page Scroll and the Pearl theme. After updating, clear the caches and deploy static content in production mode. If your theme overrides templates, scripts, styles or fonts, compare your copies with the new files.</li>
+              <li><strong>Availability:</strong> version 1.17.8 of this extension ships in the edition bundled with the Pearl Theme and Marketing Suite PRO packages, delivered through Composer on an active Support & Updates plan. The public GitHub repository keeps the previous version and is not updated with this release.</li>
+              <br>
+            </ul>
+<p><strong>What's new in v.1.17.6 - October 29, 2026</strong></p>
             <ul>
               <li>After a social login, customers now go back only to pages on your own store, so a crafted link can't send them to another site.</li>
               <li>After updating, flush the cache and, in production mode, run <em>setup:di:compile</em>.</li>
@@ -939,6 +948,15 @@
     </div><!-- Custom styles for this template -->
     <script src="https://cdn.rawgit.com/google/code-prettify/master/loader/run_prettify.js"></script>
     <link href="https://cdn.rawgit.com/google/code-prettify/master/styles/sons-of-obsidian.css" rel="stylesheet">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TJD5MWYHTN"></script> 
+    <script>
+
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-TJD5MWYHTN');
+    </script>
   </div>
 </body>
 </html>

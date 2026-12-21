@@ -2827,7 +2827,26 @@ php bin/magento admin:user:create --admin-user='weltpixel' --admin-password='qwe
               alt="weltpixel"></div>
           <div class="col-sm-6 text">
             <h2>Pearl Change Log.</h2>
-            <p><strong>What's new in v.1.17.6 - October 29, 2026</strong></p>
+            <p><strong>What's new in v.1.17.8 - December 21, 2026</strong></p>
+            <ul>
+              <strong>New Features:</strong>
+              <li>Rebuilt Design Elements content slider (CSS transitions, loads only on pages with a slider, pauses off-screen or in hidden tabs, right-to-left and vertical slide fixes, respects reduced-motion preferences) and rebuilt scripts for animations, toggles, accordions, tabs, smooth scrolling, back-to-top, headings, testimonials and parallax with two fewer helper scripts on the page.</li>
+              <li>Updated icon fonts across Design Elements (Simple Line Icons 2.5.5, lined-icons and font-icons), Newsletter, Search Autocomplete and Social Login, including current X and TikTok logos. Class names and character codes stay the same.</li>
+              <li>Rebuilt Ajax Infinite Scroll product list loader (loads one page at a time without jumps) and updated theme preview banners for Pearl, Pearl custom and Pearl Essential themes.</li><br>
+              <strong>Fixes and improvements:</strong>
+              <li>Full Page Scroll: the white button now uses the standard sans-serif font instead of an unloaded font reference.</li>
+              <li>Sample Data: refreshed sample texts on ten pages and corrected the AOS animations page screenshot path. (Sample pages are created only on first install; existing stores aren't changed.)</li>
+              <li>Google Cards: fixed <em>priceValidUntil</em> expiry dates (including sale bundles), averaged multi-criteria review ratings, left out empty ratings, and used exact GTIN types (8, 12, 13 or 14).</li>
+              <li>Social Login: Google's official G logo now displays properly in every browser, and five unused icon image files are removed.</li>
+              <li>Owl Carousel Slider: fixed product image generation on PHP 8.5 (Magento 2.4.9) for watermarked images and WebP uploads.</li>
+              <li>Speed Optimization: Advanced Bundling keeps library header comments, matching Magento's own minification.</li>
+              <li>WeltPixel Backend: escaped admin license messages and remote version values, accepted license saves only via POST for installed modules, showed only valid version numbers on the Extensions Version page, and handled unreadable extension lists gracefully.</li>
+              <li><strong>Action needed if you also use GA4 server-side GTM on run.app:</strong> All addresses under run.app are no longer allowed by default. Add your container URL under <em>General Configuration > Additional CSP Hosts</em> after updating.</li>
+              <li><strong>Must update together:</strong> Update Design Elements, Ajax Infinite Scroll, Social Login, Newsletter, Search Autocomplete, Full Page Scroll and the Pearl theme together. If your theme overrides their templates, scripts, styles or fonts, compare your copies with the new files.</li>
+              <li><strong>Commands:</strong> Clear the caches and deploy static content in production mode. If your store also runs GA4 PRO or Standard, run <em>setup:upgrade</em> first, then <em>setup:di:compile</em> and the static content deploy. If you use Speed Optimization, rebuild your JavaScript bundles.</li><br>
+              <br>
+            </ul>
+<p><strong>What's new in v.1.17.6 - October 29, 2026</strong></p>
             <ul>
               <strong>Security:</strong>
               <li>Social Login now returns customers only to your own store, Product Labels mass delete needs the Product Labels permission, and the Speed Optimization bundling tool accepts only valid theme and locale values.</li><br>
@@ -2841,8 +2860,9 @@ php bin/magento admin:user:create --admin-user='weltpixel' --admin-password='qwe
               <br>
             </ul>
 
-<p><strong>What's new in v.1.17.5 - September 16, 2026</strong></p>
-            <ul>
+            <a href="#1175" data-toggle="collapse"><strong>What's new in v.1.17.5 - September 16, 2026</strong></a>
+            <div id="1175" class="collapse">
+  <ul>
               <strong>Security and hardening:</strong>
               <li>1.17.5 is a catalog-wide security and hardening release for every WeltPixel extension and the Pearl theme, published alongside Adobe's September 2026 Magento security bulletins (APSB26-138 and APSB26-146, the actively exploited CVE-2026-75650). Upgrading is strongly recommended for every store.</li>
               <li>WeltPixel Backend: the licence lookup now uses bound database parameters, TLS certificate verification is enforced on the licence activation call, and the module information and cron status pages escape their output.</li>
@@ -2865,6 +2885,9 @@ php bin/magento admin:user:create --admin-user='weltpixel' --admin-password='qwe
               <li>After updating, clear <em>generated/code</em> and <em>generated/metadata</em>, clear <em>var/view_preprocessed</em>, and run a static content deploy on production stores.</li><br>
               <br>
             </ul>
+            </div>
+            <br>
+
             <a href="#1170" data-toggle="collapse"><strong>What's new in v.1.17.0 - May 18, 2026</strong></a>
             <div id="1170" class="collapse">
   <ul>
@@ -6708,6 +6731,20 @@ php bin/magento admin:user:create --admin-user='weltpixel' --admin-password='qwe
       </div><!-- Custom styles for this template -->
       <script src="https://cdn.rawgit.com/google/code-prettify/master/loader/run_prettify.js"></script>
       <link href="https://cdn.rawgit.com/google/code-prettify/master/styles/sons-of-obsidian.css" rel="stylesheet">
+      <!-- Global site tag (gtag.js) - Google Analytics -->
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-TJD5MWYHTN"></script>
+      <script>
+
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+          dataLayer.push(arguments);
+        }
+
+        gtag('js', new Date());
+
+        gtag('config', 'G-TJD5MWYHTN');
+      </script>
     </div>
   </div>
 </body>

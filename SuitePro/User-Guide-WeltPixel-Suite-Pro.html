@@ -689,6 +689,60 @@
                 <div class="version-history">
                   <div class="version-item">
                     <div class="version-header">
+                      <span class="version-number">v.1.17.8</span>
+                      <span class="version-date">December 21, 2026</span>
+                    </div>
+                    <div class="version-changes">
+                      <div class="change-type">
+                        <h5>New Features</h5>
+                        <div class="change-list">
+                          <div class="change-item">
+                            <div class="change-header">
+                              <i class="fa fa-plus-circle"></i>
+                              <span style="display: inline;"><strong>Action needed (server-side GTM on run.app):</strong> All addresses under run.app are no longer allowed by default in the Content Security Policy. Add your container URL under <em>General Configuration > Additional CSP Hosts</em> after updating, or the browser can block requests to it.</span>
+                            </div>
+                          </div>
+                          <div class="change-item">
+                            <div class="change-header">
+                              <i class="fa fa-plus-circle"></i>
+                              <span style="display: inline;">Global Privacy Control support (off by default) in GA4 PRO and the Hyvä compatibility modules, plus full server-side addon tracking when an addon's browser pixel is turned off.</span>
+                            </div>
+                          </div>
+                          <div class="change-item">
+                            <div class="change-header">
+                              <i class="fa fa-plus-circle"></i>
+                              <span style="display: inline;">First-Party Tracking Cloudflare Worker (version 4): sends accurate country and region headers to Google for location reports and region-specific Consent Mode defaults, and drops browser-supplied location data. Redeploying the Worker is recommended after updating.</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="change-type">
+                        <h5>Fixes and improvements</h5>
+                        <div class="change-list">
+                          <div class="change-item">
+                            <div class="change-header">
+                              <i class="fa fa-plus-circle"></i>
+                              <span style="display: inline;">Full notes for GA4 PRO, the nine server-side addons, Hyvä compatibility modules and WeltPixel Backend are in their respective changelogs. This update also includes the lighter addon purchase queue, more reliable GA4 purchase cron with retry backoff, 10-second platform API timeouts, per-addon purchase locks, consent-scoped click ID storage, Meta normalization updates, safe script encoding, GTM import files moved from public media to <em>var/</em>, and escaped/validated Backend license and version pages.</span>
+                            </div>
+                          </div>
+                          <div class="change-item">
+                            <div class="change-header">
+                              <i class="fa fa-plus-circle"></i>
+                              <span style="display: inline;"><strong>Must update together:</strong> Update GA4 PRO, its server-side addons and the Hyvä compatibility modules together.</span>
+                            </div>
+                          </div>
+                          <div class="change-item">
+                            <div class="change-header">
+                              <i class="fa fa-plus-circle"></i>
+                              <span style="display: inline;"><strong>Commands:</strong> After updating, run <em>setup:upgrade</em> (schema changes plus the data patch moving GTM import files out of public media to <em>var/</em>), then <em>setup:di:compile</em> and the static content deploy in production mode.</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+<div class="version-item">
+                    <div class="version-header">
                       <span class="version-number">v.1.17.7</span>
                       <span class="version-date">November 16, 2026</span>
                     </div>

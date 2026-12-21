@@ -333,7 +333,19 @@
         <div id="change-log" class="section clearfix white">
           <div class="col-sm-6 text">
             <h2>Change Log.</h2>
-            <p><strong>What's new in v.1.17.7 - November 16, 2026</strong></p>
+            <p><strong>What's new in v.1.17.8 - December 21, 2026</strong></p>
+            <ul>
+              <li>Customer data is now lowercased as UTF-8 and normalized the way Meta documents for names, city, region and postal codes, including accented characters and full UK postal codes.</li>
+              <li>The Meta click ID is now sent by the GA4 capture script even when the visitor grants advertising consent after the page has loaded.</li>
+              <li>Calls to the Meta API now time out after 5 seconds to connect and 10 seconds in total, so a slow or unreachable endpoint no longer holds a visitor's request for up to 300 seconds.</li>
+              <li>Each order's purchase is now sent once under its own lock and event ID, even when several tracker requests for the same order arrive at the same time.</li>
+              <li>Purchases sent through the tracker now follow the <em>exclude orders by status</em> setting instead of sending excluded orders.</li>
+              <li>Error responses from Meta are now logged as a single line of up to 1,000 characters instead of the full response.</li>
+              <li>Update this addon together with Google Analytics 4 PRO 1.17.8, the other server-side addons and the Hyvä compatibility modules. The addons use the per-addon purchase lock new in GA4 PRO 1.17.8; with GA4 PRO 1.17.7 they share one lock per order and can wait for or skip one another.</li>
+              <li>After updating, run <em>setup:upgrade</em> for GA4 PRO, then, in production mode, <em>setup:di:compile</em> and the static content deploy.</li>
+              <br>
+            </ul>
+<p><strong>What's new in v.1.17.7 - November 16, 2026</strong></p>
             <ul>
               <li>Events are now sent to Meta Graph API v26.0.</li>
               <li>The addon now stores the Meta click ID that a page sends with its server-side events, and a newer ad click replaces the stored one. With GA4 PRO 1.17.7, pages send the click ID from their own address.</li>
@@ -451,5 +463,15 @@
         </div><!--end Change log-->
       </div><!-- Description ends here -->
     </div>
-  </div></body>
+  </div><!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TJD5MWYHTN"></script> 
+  <script>
+
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-TJD5MWYHTN');
+  </script>
+</body>
 </html>

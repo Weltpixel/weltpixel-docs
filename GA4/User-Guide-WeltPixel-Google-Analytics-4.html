@@ -1155,6 +1155,7 @@
                 <li>Configure a Cloudflare Worker (or Nginx/Apache proxy) on your domain.</li>
                 <li>The Worker must forward requests to {MEASUREMENT_ID}.fps.goog.</li>
                 <li>Set the Measurement Path to match your Worker route.</li>
+                <li><strong>Cloudflare Worker v4 (1.17.8+):</strong> The updated Worker forwards visitor country and region headers to Google for accurate location reports and region-specific Consent Mode defaults, and drops location data sent by the browser. Stores upgrading to 1.17.8 should redeploy Worker v4 (earlier deployments keep working until then).</li>
               </ul>
             </div>
           </div>
@@ -1261,7 +1262,33 @@
       <div id="change-log" class="section clearfix grey">
         <div class="col-sm-6 text">
           <h2>Change Log.</h2>
-          <p><strong>What's new in v.1.17.7 - November 16, 2026</strong></p>
+          <p><strong>What's new in v.1.17.8 - December 21, 2026</strong></p>
+          <ul>
+            <li><strong>Action needed (server-side GTM on run.app):</strong> All addresses under run.app are no longer allowed by default in the Content Security Policy. If your server-side Google Tag Manager container runs on a run.app address, add that container URL under <em>General Configuration > Additional CSP Hosts</em> after updating, or the browser can block requests to it. An admin notice after <em>setup:upgrade</em> explains the change. No action is needed if your container uses your own domain.</li>
+            <li><strong>New Feature:</strong> Global Privacy Control support (off by default). When turned on, it honors the browser's advertising opt-out signal by denying advertising purposes in Google Consent Mode. (PRO) It also skips loading ad pixels, stops server-side addon events for that visitor, and stores the opt-out on the quote and order (including refunds).</li>
+            <li><strong>New Feature (Standard):</strong> Added the <em>Additional CSP Hosts</em> setting for hosts your Content Security Policy needs to allow, such as a server-side Google Tag Manager container or Google country domains. In both editions, pasting a full address saves only its host.</li>
+            <li>(PRO) Server-side addons now work fully with their browser pixel turned off when server-side tracking is on. Purchase and payment information events are sent right away from the order confirmation page (instead of only purchases later via cron), and page views, product and category views, searches and checkout starts are sent server-side too when selected. With <em>Require Visitor Consent for Server-Side Events</em> off (the default), they follow the same consent behavior as when the browser pixel is on.</li>
+            <li>(PRO) Lighter addon purchase queue: unsendable purchases are retried with backoff, at most once an hour for up to 30 days, and one cron run handles at most 200 purchases. Previously, unsent purchases were retried every minute without end.</li>
+            <li>(PRO) More reliable GA4 purchase cron: one failing order or addon no longer stops the others. Failing purchases back off to 2, 4, 8 and up to 60 minutes instead of retrying every minute, and each run handles at most 50 orders. Orders that change (for example, when paid) are retried on the next run. Cron purchases now go out per store for stores with server-side tracking on, up to 30 days after the order, and match the right order even when two stores share the same order number.</li>
+            <li>(PRO) Ad click IDs for Microsoft, OpenAI, Reddit and X are now kept by the store alongside the existing addons. When advertising consent is configured on the store, click IDs are read and sent only while the visitor has given advertising consent, and landing page click IDs are sent as soon as consent is granted on that page (even in background tabs).</li>
+            <li>(PRO) First-Party Tracking: the Cloudflare Worker (version 4) now sends the visitor's country and region headers to Google for accurate location reports and region-specific Consent Mode defaults, and drops location data sent by the visitor's browser. Redeploying the Worker is recommended after updating (an admin notice appears after <em>setup:upgrade</em>); the existing Worker keeps working until you do.</li>
+            <li>(PRO) Platform API calls now time out after 5 seconds to connect and 10 seconds in total, instead of holding a visitor's request for up to 300 seconds. A failed or timed-out debug collect call no longer prevents a purchase from counting as sent.</li>
+            <li>(PRO) Each server-side addon now locks its own purchase send independently, so parallel requests don't duplicate or skip one another's sends.</li>
+            <li>Faster category and search pages on Magento 2.4.3 and older: product listing tracking no longer loads the full collection before setting its page size.</li>
+            <li>Item quantities are now sent to GA4 as whole numbers, and the dataLayer preview now uses a local viewer instead of loading a script from an external server.</li>
+            <li>(PRO) Clearer help text for <em>Enable Enhanced Conversions for Leads</em>, and small speed and robustness improvements in addon page templates.</li>
+            <li>Fixed the dataLayer ecommerce object being cleared before <em>ads_purchase</em>, which blanked the purchase for GTM's native ecommerce reader.</li>
+            <li>(PRO) Fixed unusual UTM links breaking the cart and checkout for a session, and tracking data errors no longer break quote loading.</li>
+            <li>(PRO) Fixed the purchase endpoint sending excluded orders or sending when server-side tracking or its purchase event is off. It now respects <em>exclude orders by status</em> and <em>exclude free orders</em>.</li>
+            <li>(PRO) Fixed a fatal error on Magento versions without CSP nonce support when printing the Klaviyo pixel nonce.</li>
+            <li>Security: GTM import files are now written to <em>var/</em> instead of the public media folder, and existing files are moved there on <em>setup:upgrade</em>. Product, category, promotion and OpenAI pixel data are encoded safely for inline scripts, tracking endpoints return data only for products shown by the store, promotion view requests are limited in size (up to 50 promotions and 200 product IDs), and module version values are escaped in the admin.</li>
+            <li>Security: Stricter Content Security Policy in both editions. External scripts from Google, Microsoft Advertising and Pinterest are restricted to the exact hosts needed, <em>unpkg.com</em> and wildcard <em>run.app</em> entries are removed, and (Standard) admin-only hosts are no longer added on the storefront.</li>
+            <li>(PRO) Hyvä and Hyvä CSP compatibility modules: Global Privacy Control (when the GA4 setting is on), Klaviyo "Placed Order" firing when only the browser pixel or only server-side tracking is enabled, the <em>ads_purchase</em> dataLayer fix, safe encoding of product click values, product list JSON and Klaviyo image URLs, addon template improvements, and (Hyvä CSP) sending landing page click IDs once consent is accepted (including in background tabs).</li>
+            <li><strong>Must update together:</strong> GA4 PRO 1.17.8, its server-side addons and the Hyvä compatibility modules must be updated together. The addons use the per-addon purchase lock new in GA4 PRO 1.17.8 (with 1.17.7 they share one lock per order and can wait for or skip one another), and the layout and Hyvä template changes belong together.</li>
+            <li><strong>Commands:</strong> After updating, run <em>setup:upgrade</em> (a data patch moves GTM import files from public media to <em>var/</em>, and GA4 PRO adds two columns and an index to the addon purchase queue plus a new retry-tracking table; until it runs, addon cron sends pause and log an error every minute). Then run <em>setup:di:compile</em> and the static content deploy in production mode.</li>
+            <br>
+          </ul>
+<p><strong>What's new in v.1.17.7 - November 16, 2026</strong></p>
           <ul>
             <li><strong>New Feature (PRO):</strong> Each server-side addon's purchase event is now prepared and stored when the order is placed, so a purchase the cron sends later carries the shopper's data from that visit and the time of the order. Stored events are removed after 7 days.</li>
             <li><strong>New Feature (PRO):</strong> Ad click IDs in the landing page's address are now kept by the store for the Snapchat, TikTok and Pinterest addons. Snapchat sends them with its server-side events, and TikTok and Pinterest use them when their own cookie is missing. Pages also send Meta's click ID from their address with Meta's server-side events.</li>
@@ -1825,6 +1852,15 @@
         <div class="col-sm-6 image no-padding"><img src="images/google-analytics/CHANGELOG-R.png" class="width-full" alt="weltpixel"></div>
       </div><!--end Change log-->
     </div><!-- Description ends here -->
-  </div>
+  </div><!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TJD5MWYHTN"></script> 
+  <script>
+
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-TJD5MWYHTN');
+  </script>
 </body>
 </html>

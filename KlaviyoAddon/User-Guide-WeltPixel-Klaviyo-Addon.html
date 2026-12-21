@@ -577,6 +577,25 @@
                 <div class="version-history">
                   <div class="version-item">
                     <div class="version-header">
+                      <span class="version-number">v.1.17.8</span>
+                      <span class="version-date">December 21, 2026</span>
+                    </div>
+                    <div class="version-changes">
+                      <div class="change-type">
+                        <ul>
+                          <li>Logged-in customers are now identified by their own email address, and the Klaviyo email cookie is set only in the visitor's request when advertising consent is given. The cookie is removed on logout or when consent is missing.</li>
+                          <li>Calls to the Klaviyo API now time out after 5 seconds to connect and 10 seconds in total, so a slow or unreachable endpoint no longer holds a visitor's request for up to 300 seconds.</li>
+                          <li>Each order's purchase is now sent once under its own lock and event ID, even when several tracker requests for the same order arrive at the same time.</li>
+                          <li>Purchases sent through the tracker now follow the <em>exclude orders by status</em> setting instead of sending excluded orders.</li>
+                          <li>Error responses from Klaviyo are now logged as a single line of up to 1,000 characters instead of the full response.</li>
+                          <li>Update this addon together with Google Analytics 4 PRO 1.17.8, the other server-side addons and the Hyvä compatibility modules. The addons use the per-addon purchase lock new in GA4 PRO 1.17.8; with GA4 PRO 1.17.7 they share one lock per order and can wait for or skip one another.</li>
+                          <li>After updating, run <em>setup:upgrade</em> for GA4 PRO, then, in production mode, <em>setup:di:compile</em> and the static content deploy.</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+<div class="version-item">
+                    <div class="version-header">
                       <span class="version-number">v.1.17.7</span>
                       <span class="version-date">November 16, 2026</span>
                     </div>
@@ -796,6 +815,15 @@
       </div>
     </div>
   </div>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TJD5MWYHTN"></script> 
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-TJD5MWYHTN');
+  </script>
   <!-- Image Zoom Overlay -->
   <div class="zoom-overlay">
     <div class="zoom-container">
