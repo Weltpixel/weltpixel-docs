@@ -7,8 +7,16 @@
         <description>WeltPixel</description>
         <copyright>Copyright (c) 2026 WeltPixel</copyright>
         <language>en</language>
-        <lastBuildDate>Mon, 16 Nov 2026 06:00:00 UTC</lastBuildDate>
+        <lastBuildDate>Mon, 21 Dec 2026 06:00:00 UTC</lastBuildDate>
         <ttl>300</ttl>
+        <item>
+            <title><![CDATA[ WeltPixel 1.17.8: action needed for server-side GTM on run.app, plus GA4 server-side updates and rebuilt Pearl modules ]]></title>
+            <link><![CDATA[https://weltpixel.com/blogs/magento/product-updates-and-new-releases-december-2026?utm_source=Admin&utm_medium=notification&utm_campaign=WPX1178]]></link>
+            <type><![CDATA[security]]></type>
+            <severity>2</severity>
+            <description><![CDATA[WeltPixel 1.17.8 is out for every extension (101.17.8 for the Pearl themes). Action needed if your server-side Google Tag Manager container runs on a run.app address: run.app is no longer allowed by default in the Content Security Policy, so after updating add your container address under Google Analytics 4 > General Configuration > Additional CSP Hosts. GA4 PRO addons now send their events server-side even with the browser pixel turned off, the purchase crons back off instead of retrying every minute, Global Privacy Control arrives as an opt-in setting, and First-Party Tracking users should redeploy Cloudflare Worker v4. Design Elements and Ajax Infinite Scroll are rebuilt, and Owl Carousel images work again on PHP 8.5. Update the GA4 family together and run setup:upgrade. Updating requires an active Support & Updates plan.]]></description>
+            <pubDate>Mon, 21 Dec 2026 06:00:00 UTC</pubDate>
+        </item>
         <item>
             <title><![CDATA[ WeltPixel GA4 1.17.7: one update to catch up, plus current Meta and Klaviyo API versions ]]></title>
             <link><![CDATA[https://weltpixel.com/blogs/magento/product-updates-and-new-releases-november-2026?utm_source=Admin&utm_medium=notification&utm_campaign=WPX1177]]></link>
