@@ -476,6 +476,13 @@
       "is_free": false,
       "last_updated": "December 21, 2026"
     },
+    "WeltPixel_Mcp": {
+      "name": "MCP Connector",
+      "version": "1.17.8",
+      "theme_module": false,
+      "is_free": true,
+      "last_updated": "December 21, 2026"
+    },
     "WeltPixel_Pearl": {
       "name": "Pearl Theme",
       "version": "101.17.8",
